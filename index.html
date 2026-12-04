@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StyleRack — Modern luxury clothing destination offering curated collections for Men, Women, and Kids." />
+  <title>StyleRack | Discover Your Style — Modern Fashion Showcase</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts: Cormorant Garamond (Display) & Plus Jakarta Sans (UI / Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Subtle Initial Page Loader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-brand">
+      <svg class="loader-icon" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+        <path d="M32 12c-4.4 0-7.5 2.7-7.5 6.2 0 2.6 1.8 4.4 4.5 5.4l3 1.1v3.3l-17 9c-2.5 1.3-1.6 5.2 1.2 5.2h31.6c2.8 0 3.7-3.9 1.2-5.2L32 28v-3.3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>STYLERACK</span>
+    </div>
+  </div>
+
+  <!-- Top Editorial Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="container announcement-inner">
+      <p>
+        <span>Use code <strong>STYLE10</strong> for 10% OFF</span>
+        <span class="sep" aria-hidden="true">•</span>
+        <span>New members enjoy <strong>WELCOME15</strong> for 15% OFF</span>
+        <span class="sep hide-sm" aria-hidden="true">•</span>
+        <span class="hide-sm">Complimentary express delivery above ₹2,999</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- Mobile Menu Toggle -->
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="15" y2="18" />
+        </svg>
+      </button>
+
+      <!-- StyleRack Brand Logo -->
+      <a href="#home" class="brand-logo" aria-label="StyleRack Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="14" class="mark-bg" />
+          <path d="M32 14c-4.4 0-7.5 2.7-7.5 6.2 0 2.6 1.8 4.4 4.5 5.4l3 1.1v3.3l-16 8.5c-2.5 1.3-1.6 5.2 1.2 5.2h29.6c2.8 0 3.7-3.9 1.2-5.2L32 30v-3.3" fill="none" class="mark-stroke" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="14" r="2.2" class="mark-accent" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">StyleRack</span>
+          <span class="brand-tag">ATELIER</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#men" class="nav-link">Men</a></li>
+          <li><a href="#women" class="nav-link">Women</a></li>
+          <li><a href="#kids" class="nav-link">Kids</a></li>
+          <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Utility Icons -->
+      <div class="header-actions">
+        <!-- Search Icon -->
+        <button type="button" class="icon-btn" id="nav-search-btn" aria-label="Search products" title="Search products">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Wishlist Icon -->
+        <button type="button" class="icon-btn badge-btn" id="nav-wishlist-btn" aria-label="Open wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="count-badge" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Shopping Cart Icon -->
+        <button type="button" class="icon-btn badge-btn cart-trigger" id="nav-cart-btn" aria-label="Open shopping cart" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="count-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Header Search Bar -->
+    <div class="header-search-bar" id="header-search-bar" hidden>
+      <div class="container header-search-inner">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          id="header-search-input"
+          placeholder="Search by product name, category (Men, Women, Kids), or clothing type (Kurti, Blazer, Jeans)..."
+          aria-label="Quick product search"
+        />
+        <button type="button" class="btn btn-sm btn-primary" id="header-search-go">Search</button>
+        <button type="button" class="icon-btn" id="header-search-close" aria-label="Close search bar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <span class="brand-name">StyleRack</span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#collections" class="mobile-link">All Collections</a>
+      <a href="#men" class="mobile-link">Men's Collection</a>
+      <a href="#women" class="mobile-link">Women's Collection</a>
+      <a href="#kids" class="mobile-link">Kids' Collection</a>
+      <a href="#new-arrivals" class="mobile-link">New Arrivals</a>
+      <a href="#best-sellers" class="mobile-link">Best Sellers</a>
+      <a href="#special-offers" class="mobile-link">Special Offers</a>
+      <a href="#about" class="mobile-link">About Us</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button type="button" class="btn btn-outline btn-full open-size-guide-btn">Size Guide</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ===================================================
+         1. HERO BANNER (#home)
+    =================================================== -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Autumn / Winter Editorial '26</span>
+          <h1 class="hero-title">DISCOVER YOUR STYLE</h1>
+          <p class="hero-subtitle">Fashion that defines you. Style that inspires you.</p>
+          <p class="hero-description">
+            Curated silhouettes crafted in breathable linens, fine silks, and structured tailoring for Men, Women, and Kids.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collections" class="btn btn-primary btn-lg">
+              <span>SHOP NOW</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#special-offers" class="btn btn-outline btn-lg">View Special Offers</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>27+</strong>
+              <span>Curated Pieces</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric">
+              <strong>3</strong>
+              <span>Signature Lines</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric">
+              <strong>15% OFF</strong>
+              <span>Code: WELCOME15</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="assets/images/hero-banner.jpg"
+              alt="StyleRack Editorial Collection featuring tailored black, ivory, and warm beige fashion looks"
+              onerror="this.onerror=null;this.src='assets/images/fallback-garment.svg';"
+            />
+            <div class="hero-floating-card">
+              <span class="floating-label">Featured Edit</span>
+              <strong>Minimalist Tailoring &amp; Festive Silk</strong>
+              <a href="#new-arrivals" class="floating-link">Explore New Arrivals &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Collection Strip -->
+    <section class="category-strip-section" aria-label="Quick Collection Navigation">
+      <div class="container category-strip-grid">
+        <a href="#men" class="category-portal">
+          <span class="portal-index">01</span>
+          <div class="portal-info">
+            <h3>Men's Atelier</h3>
+            <p>Casual Shirts, T-Shirts, Jeans, Jackets &amp; Formal Wear</p>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#women" class="category-portal">
+          <span class="portal-index">02</span>
+          <div class="portal-info">
+            <h3>Women's Edit</h3>
+            <p>Dresses, Tops, Jeans, Kurtis &amp; Ethnic Wear</p>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#kids" class="category-portal">
+          <span class="portal-index">03</span>
+          <div class="portal-info">
+            <h3>Kids' Studio</h3>
+            <p>T-Shirts, Dresses, Casual Wear &amp; Party Wear</p>
+          </div>
+          <span class="portal-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         2. NEW ARRIVALS SECTION
+    =================================================== -->
+    <section class="section section-tinted" id="new-arrivals">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Just Landed</span>
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-subtitle">Fresh seasonal pieces crafted in understated neutral palettes and contemporary cuts.</p>
+          </div>
+          <a href="#collections" class="btn btn-outline">Browse Full Catalog</a>
+        </div>
+        <div class="product-grid" id="new-arrivals-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         3. FULL CATALOG WITH SEARCH & DYNAMIC FILTERING
+    =================================================== -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">The Complete Wardrobe</span>
+            <h2 class="section-title">Explore All Collections</h2>
+            <p class="section-subtitle">Search by garment name, category, or clothing type and filter dynamically without page reloads.</p>
+          </div>
+          <button type="button" class="btn btn-ghost open-size-guide-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z" />
+              <path d="M6 6v4M10 6v3M14 6v4M18 6v3" />
+            </svg>
+            <span>Size Guide</span>
+          </button>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="catalog-controls">
+          <div class="search-box">
+            <svg class="search-box-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="catalog-search-input"
+              placeholder="Search products (e.g. Blazer, Kurti, Jeans, Party Wear, Linen)..."
+              aria-label="Search clothing products"
+            />
+            <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+
+          <div class="sort-box">
+            <label for="catalog-sort-select" class="sr-only">Sort products</label>
+            <select id="catalog-sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Top Rated</option>
+              <option value="discount-desc">Biggest Savings</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Primary Category Filters -->
+        <div class="filter-bar" role="tablist" aria-label="Filter by category">
+          <button type="button" class="filter-pill active" data-filter="All">All</button>
+          <button type="button" class="filter-pill" data-filter="Men">Men</button>
+          <button type="button" class="filter-pill" data-filter="Women">Women</button>
+          <button type="button" class="filter-pill" data-filter="Kids">Kids</button>
+          <button type="button" class="filter-pill" data-filter="Casual">Casual</button>
+          <button type="button" class="filter-pill" data-filter="Formal">Formal</button>
+          <button type="button" class="filter-pill" data-filter="Traditional">Traditional</button>
+          <button type="button" class="filter-pill" data-filter="Sportswear">Sportswear</button>
+        </div>
+
+        <!-- Results Status -->
+        <div class="results-meta">
+          <p id="catalog-results-count">Showing 27 styles</p>
+          <button type="button" id="reset-filters-btn" class="link-btn" hidden>Reset all filters</button>
+        </div>
+
+        <!-- Main Filterable Product Grid -->
+        <div class="product-grid" id="catalog-grid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="catalog-empty-state" hidden>
+          <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <h3>No matching garments found</h3>
+          <p>Try searching another clothing type such as “Kurti”, “Jeans”, “Blazer”, or reset your active filters.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         4. MEN'S COLLECTION (#men)
+    =================================================== -->
+    <section class="section section-tinted" id="men">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Menswear</span>
+            <h2 class="section-title">Men's Collection</h2>
+            <p class="section-subtitle">Tailored shirts, everyday Supima tees, selvedge denim, outerwear, and sharp formal wear.</p>
+          </div>
+          <div class="subfilter-bar" data-collection="Men" aria-label="Men clothing types">
+            <button type="button" class="subfilter-pill active" data-type="All">All</button>
+            <button type="button" class="subfilter-pill" data-type="Casual Shirts">Casual Shirts</button>
+            <button type="button" class="subfilter-pill" data-type="T-Shirts">T-Shirts</button>
+            <button type="button" class="subfilter-pill" data-type="Jeans">Jeans</button>
+            <button type="button" class="subfilter-pill" data-type="Jackets">Jackets</button>
+            <button type="button" class="subfilter-pill" data-type="Formal Wear">Formal Wear</button>
+          </div>
+        </div>
+        <div class="product-grid" id="men-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         5. WOMEN'S COLLECTION (#women)
+    =================================================== -->
+    <section class="section" id="women">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Womenswear</span>
+            <h2 class="section-title">Women's Collection</h2>
+            <p class="section-subtitle">Fluid satin dresses, sculpted tops, tailored denim, handcrafted kurtis, and festive ethnic wear.</p>
+          </div>
+          <div class="subfilter-bar" data-collection="Women" aria-label="Women clothing types">
+            <button type="button" class="subfilter-pill active" data-type="All">All</button>
+            <button type="button" class="subfilter-pill" data-type="Dresses">Dresses</button>
+            <button type="button" class="subfilter-pill" data-type="Tops">Tops</button>
+            <button type="button" class="subfilter-pill" data-type="Jeans">Jeans</button>
+            <button type="button" class="subfilter-pill" data-type="Kurtis">Kurtis</button>
+            <button type="button" class="subfilter-pill" data-type="Ethnic Wear">Ethnic Wear</button>
+          </div>
+        </div>
+        <div class="product-grid" id="women-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         6. KIDS' COLLECTION (#kids)
+    =================================================== -->
+    <section class="section section-tinted" id="kids">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Junior Atelier</span>
+            <h2 class="section-title">Kids' Collection</h2>
+            <p class="section-subtitle">Soft organic cotton tees, breezy sundresses, playful casual sets, and tailored party wear.</p>
+          </div>
+          <div class="subfilter-bar" data-collection="Kids" aria-label="Kids clothing types">
+            <button type="button" class="subfilter-pill active" data-type="All">All</button>
+            <button type="button" class="subfilter-pill" data-type="T-Shirts">T-Shirts</button>
+            <button type="button" class="subfilter-pill" data-type="Dresses">Dresses</button>
+            <button type="button" class="subfilter-pill" data-type="Casual Wear">Casual Wear</button>
+            <button type="button" class="subfilter-pill" data-type="Party Wear">Party Wear</button>
+          </div>
+        </div>
+        <div class="product-grid" id="kids-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         7. BEST SELLERS SECTION (#best-sellers)
+    =================================================== -->
+    <section class="section" id="best-sellers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Community Favorites</span>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-subtitle">Most-loved silhouettes rated highest for fit, fabric quality, and versatility.</p>
+          </div>
+        </div>
+        <div class="product-grid" id="best-sellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         8. SPECIAL OFFERS & COUPONS (#special-offers)
+    =================================================== -->
+    <section class="section section-tinted" id="special-offers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Limited Time Privilege</span>
+            <h2 class="section-title">Special Offers &amp; Promo Codes</h2>
+            <p class="section-subtitle">Enjoy markdowns up to 25% OFF plus extra cart savings using our exclusive StyleRack coupons.</p>
+          </div>
+        </div>
+
+        <!-- Coupon Cards -->
+        <div class="coupon-banner-grid">
+          <div class="coupon-card">
+            <div class="coupon-badge">10% OFF</div>
+            <div class="coupon-info">
+              <h3>Seasonal Style Privilege</h3>
+              <p>Apply at checkout for an instant 10% discount on your entire shopping bag.</p>
+              <div class="coupon-code-row">
+                <code class="coupon-code">STYLE10</code>
+                <button type="button" class="btn btn-sm btn-outline copy-coupon-btn" data-coupon="STYLE10">Copy Code</button>
+                <button type="button" class="btn btn-sm btn-primary apply-coupon-direct-btn" data-coupon="STYLE10">Apply to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="coupon-card coupon-card-dark">
+            <div class="coupon-badge">15% OFF</div>
+            <div class="coupon-info">
+              <h3>Welcome Atelier Offer</h3>
+              <p>Unlock 15% savings across Men's, Women's, and Kids' collections today.</p>
+              <div class="coupon-code-row">
+                <code class="coupon-code">WELCOME15</code>
+                <button type="button" class="btn btn-sm btn-outline copy-coupon-btn" data-coupon="WELCOME15">Copy Code</button>
+                <button type="button" class="btn btn-sm btn-primary apply-coupon-direct-btn" data-coupon="WELCOME15">Apply to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discounted Products Grid -->
+        <div class="product-grid" id="special-offers-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         9. RECENTLY VIEWED PRODUCTS (#recently-viewed)
+    =================================================== -->
+    <section class="section" id="recently-viewed">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Your Browsing Trail</span>
+            <h2 class="section-title">Recently Viewed</h2>
+            <p class="section-subtitle">Items you inspect via Quick View are saved here for effortless comparison.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="clear-recent-btn" hidden>Clear History</button>
+        </div>
+        <div class="product-grid" id="recently-viewed-grid"></div>
+        <div class="recent-empty" id="recent-empty-state">
+          <p>You haven't previewed any items yet. Click <strong>Quick View</strong> on any garment to track your recently viewed pieces.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         10. ABOUT US SECTION (#about)
+    =================================================== -->
+    <section class="section section-tinted" id="about">
+      <div class="container about-grid">
+        <div class="about-image-wrap">
+          <img
+            src="assets/images/about-atelier.jpg"
+            alt="Inside the StyleRack minimalist fashion studio and garment rack"
+            onerror="this.onerror=null;this.src='assets/images/fallback-garment.svg';"
+          />
+        </div>
+        <div class="about-content">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="section-title">About StyleRack</h2>
+          <p class="about-lead">
+            StyleRack is a modern fashion destination offering stylish, thoughtfully crafted clothing collections for men, women, and kids.
+          </p>
+          <p>
+            Born from the belief that great style should feel effortless every day, StyleRack pairs architectural tailoring with breathable natural fabrics, refined neutral tones, and festive heritage craftsmanship. Every piece is selected to transition seamlessly from workday confidence to weekend ease and celebratory moments.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <h4>Curated Craft</h4>
+              <p>Supima cotton, pure linen, selvedge denim, and hand-finished embroidery.</p>
+            </div>
+            <div class="pillar">
+              <h4>Inclusive Sizing</h4>
+              <p>Consistent S to XXL fits backed by our detailed atelier measurement guide.</p>
+            </div>
+          </div>
+          <div class="about-actions">
+            <button type="button" class="btn btn-primary open-size-guide-btn">View Size Guide</button>
+            <a href="#contact" class="btn btn-outline">Connect With Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         11. CONTACT SECTION (#contact)
+    =================================================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Client Concierge</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Have a question about sizing, styling, or seasonal collections? Send a note to our StyleRack studio concierge.
+          </p>
+          <div class="contact-cards">
+            <div class="contact-detail">
+              <strong>Atelier Flagship</strong>
+              <span>140 Residency Road, Bengaluru 560025</span>
+            </div>
+            <div class="contact-detail">
+              <strong>Client Care Email</strong>
+              <span>concierge@stylerack.studio</span>
+            </div>
+            <div class="contact-detail">
+              <strong>Studio Hours</strong>
+              <span>Mon – Sat, 10:00 AM – 8:00 PM IST</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="e.g. Aarav Sharma" required />
+            <span class="field-error" id="error-name" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" name="email" placeholder="e.g. aarav@example.com" required />
+            <span class="field-error" id="error-email" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Tell us how we can assist you with styling, sizes, or orders..." required></textarea>
+            <span class="field-error" id="error-message" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================
+       12. FOOTER
+  =================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo">
+          <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <rect width="64" height="64" rx="14" class="mark-bg" />
+            <path d="M32 14c-4.4 0-7.5 2.7-7.5 6.2 0 2.6 1.8 4.4 4.5 5.4l3 1.1v3.3l-16 8.5c-2.5 1.3-1.6 5.2 1.2 5.2h29.6c2.8 0 3.7-3.9 1.2-5.2L32 30v-3.3" fill="none" class="mark-stroke" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="14" r="2.2" class="mark-accent" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">StyleRack</span>
+            <span class="brand-tag">ATELIER</span>
+          </span>
+        </a>
+        <p>Fashion that defines you. Style that inspires you. Crafted for modern wardrobes across Men, Women, and Kids.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#men">Men's Collection</a></li>
+          <li><a href="#women">Women's Collection</a></li>
+          <li><a href="#kids">Kids' Collection</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
+          <li><a href="#best-sellers">Best Sellers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#collections">Full Catalog</a></li>
+          <li><a href="#special-offers">Special Offers</a></li>
+          <li><a href="#about">About StyleRack</a></li>
+          <li><a href="#contact">Contact Concierge</a></li>
+          <li><button type="button" class="footer-link-btn open-size-guide-btn">Size Guide</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Promo Codes</h4>
+        <p class="footer-promo-note">Apply in your shopping cart:</p>
+        <div class="footer-coupons">
+          <span><code>STYLE10</code> — 10% OFF</span>
+          <span><code>WELCOME15</code> — 15% OFF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> StyleRack Fashion Atelier. All rights reserved.</p>
+      <p>Built with Semantic HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================
+       SLIDE-OUT SHOPPING CART DRAWER
+  =================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <aside class="slide-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Shopping Bag</h2>
+        <span class="drawer-subtitle" id="cart-drawer-count-label">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Dynamic Cart Items / Empty Cart Message -->
+    </div>
+
+    <div class="drawer-footer" id="cart-drawer-footer">
+      <!-- Coupon Form -->
+      <div class="cart-coupon-box">
+        <label for="cart-coupon-input" class="cart-coupon-label">Have a promo code? (Try <strong>STYLE10</strong> or <strong>WELCOME15</strong>)</label>
+        <div class="cart-coupon-row">
+          <input type="text" id="cart-coupon-input" placeholder="Enter coupon code" aria-label="Coupon code" />
+          <button type="button" class="btn btn-sm btn-outline" id="apply-coupon-btn">Apply</button>
+        </div>
+        <div class="coupon-feedback" id="coupon-feedback" aria-live="polite"></div>
+      </div>
+
+      <!-- Real-Time Totals -->
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="total-row discount-row" id="cart-discount-row" hidden>
+          <span>Coupon (<span id="cart-coupon-name"></span>)</span>
+          <span id="cart-discount-amount">-₹0</span>
+        </div>
+        <div class="total-row">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">Free</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Final Total</span>
+          <span id="cart-final-total">₹0</span>
+        </div>
+      </div>
+
+      <div class="cart-actions">
+        <button type="button" class="btn btn-primary btn-full" id="checkout-btn">Proceed to Order Summary</button>
+        <button type="button" class="btn btn-ghost btn-full" id="clear-cart-btn">Clear Shopping Bag</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================
+       SLIDE-OUT WISHLIST DRAWER
+  =================================================== -->
+  <aside class="slide-drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="wishlist-drawer-title">Saved Wishlist</h2>
+        <span class="drawer-subtitle" id="wishlist-drawer-count-label">0 items</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-wishlist-btn" aria-label="Close wishlist">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="wishlist-items-container">
+      <!-- Dynamic Wishlist Items -->
+    </div>
+  </aside>
+
+  <!-- ===================================================
+       PRODUCT QUICK VIEW MODAL
+  =================================================== -->
+  <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-dialog qv-dialog">
+      <button type="button" class="icon-btn modal-close-btn" id="close-qv-btn" aria-label="Close quick view">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="qv-grid">
+        <div class="qv-image-wrap">
+          <img id="qv-image" src="assets/images/fallback-garment.svg" alt="Product preview" />
+          <span class="discount-badge qv-badge" id="qv-discount-badge" hidden></span>
+        </div>
+
+        <div class="qv-details">
+          <span class="eyebrow" id="qv-meta"></span>
+          <h2 id="qv-title"></h2>
+          <div class="qv-rating" id="qv-rating"></div>
+
+          <div class="qv-price-row">
+            <span class="price-current" id="qv-price"></span>
+            <span class="price-original" id="qv-original-price" hidden></span>
+          </div>
+
+          <p class="qv-description" id="qv-description"></p>
+
+          <div class="qv-size-section">
+            <div class="qv-size-header">
+              <span>Select Size</span>
+              <button type="button" class="link-btn open-size-guide-btn">Size Guide</button>
+            </div>
+            <div class="size-selector" id="qv-size-options"></div>
+          </div>
+
+          <div class="qv-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="qv-add-to-cart-btn">Add to Cart</button>
+            <button type="button" class="btn btn-outline btn-lg" id="qv-wishlist-btn">Add to Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       SIZE GUIDE MODAL
+  =================================================== -->
+  <div class="modal-backdrop" id="size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="sg-title" hidden>
+    <div class="modal-dialog sg-dialog">
+      <button type="button" class="icon-btn modal-close-btn" id="close-sg-btn" aria-label="Close size guide">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <span class="eyebrow">Fit &amp; Measurements</span>
+      <h2 id="sg-title">StyleRack Size Guide</h2>
+      <p class="sg-intro">Measurements are in inches. If you fall between two sizes, we recommend sizing up for a relaxed drape.</p>
+
+      <div class="sg-tabs" role="tablist" aria-label="Size Guide Categories">
+        <button type="button" class="sg-tab active" data-sg-tab="men">Men</button>
+        <button type="button" class="sg-tab" data-sg-tab="women">Women</button>
+        <button type="button" class="sg-tab" data-sg-tab="kids">Kids</button>
+      </div>
+
+      <div class="sg-table-wrap" id="sg-table-container"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       CHECKOUT ORDER SUMMARY MODAL (CLIENT-SIDE PREVIEW)
+  =================================================== -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-dialog checkout-dialog">
+      <button type="button" class="icon-btn modal-close-btn" id="close-checkout-btn" aria-label="Close order summary">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="checkout-icon" aria-hidden="true">✓</div>
+      <span class="eyebrow">Order Preview</span>
+      <h2 id="checkout-title">StyleRack Bag Summary</h2>
+      <p class="checkout-note">This is a frontend showcase preview (no real payment or backend transaction is processed).</p>
+      <div class="checkout-summary-lines" id="checkout-summary-lines"></div>
+      <div class="checkout-modal-actions">
+        <button type="button" class="btn btn-primary btn-full" id="confirm-demo-order-btn">Confirm Demo Order &amp; Clear Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Script -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
